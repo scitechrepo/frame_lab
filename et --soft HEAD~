@@ -1,0 +1,174 @@
+[33mcommit 09d7848b6b4612314f13e107e3b5c56fb9fadfe0[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmaster[m[33m)[m
+Author: Matt Holtzman <matt.holtzman@gmail.com>
+Date:   Wed Aug 21 15:43:16 2024 -0400
+
+    pretty up formatting (#50)
+
+[1mdiff --git a/src/augment/index.js b/src/augment/index.js[m
+[1mindex 234f9fb..29057d4 100644[m
+[1m--- a/src/augment/index.js[m
+[1m+++ b/src/augment/index.js[m
+[36m@@ -16,27 +16,26 @@[m [mconst nftSpec = /erc(?:721|1155):(?<address>0x\w+)\/(?<tokenId>\d+)/[m
+ const fallbackProvider = provider(ethProvider())[m
+ const nebula = n('https://ipfs.nebula.land', fallbackProvider)[m
+ [m
+[31m-[m
+ const firstChild = (element, count, i = 0) => {[m
+   element = element.children[0][m
+   if (++i === count) return element[m
+   return firstChild(element, count, i)[m
+ }[m
+ [m
+[31m-function trim (string = '', prefix = '@') {[m
+[32m+[m[32mfunction trim(string = '', prefix = '@') {[m
+   if (string.startsWith(prefix)) string = string.slice(prefix.length)[m
+   return string[m
+ }[m
+ [m
+[31m-function equalsTwitter (s1, s2) {[m
+[32m+[m[32mfunction equalsTwitter(s1, s2) {[m
+   return trim(s1.toLowerCase(), '@') === trim(s2.toLowerCase(), '@')[m
+ }[m
+ [m
+[31m-function equalsIgnoreCase (s1, s2) {[m
+[32m+[m[32mfunction equalsIgnoreCase(s1, s2) {[m
+   return s1.toLowerCase() === s2.toLowerCase()[m
+ }[m
+ [m
+[31m-function parseAvatarNft (avatar = '') {[m
+[32m+[m[32mfunction parseAvatarNft(avatar = '') {[m
+   const nftFields = avatar.match(nftSpec)[m
+ [m
+   return {[m
+[36m@@ -45,7 +44,7 @@[m [mfunction parseAvatarNft (avatar = '') {[m
+   }[m
+ }[m
+ [m
+[31m-function findNameSectionInHeader (profileHeader) {[m
+[32m+[m[32mfunction findNameSectionInHeader(profileHeader) {[m
+   let handle, ensName, targetElement[m
+ [m
+   const headerPhoto = profileHeader.getElementsByTagName('a')[0][m
+[36m@@ -57,10 +56,10 @@[m [mfunction findNameSectionInHeader (profileHeader) {[m
+ [m
+     const infoSection = profileHeader.children[1][m
+ [m
+[31m-    const nameSection = [...infoSection.children].find(block => {[m
+[32m+[m[32m    const nameSection = [...infoSection.children].find((block) => {[m
+       const spans = [...block.getElementsByTagName('span')][m
+ [m
+[31m-      return spans.some(span => {[m
+[32m+[m[32m      return spans.some((span) => {[m
+         const text = span.textContent || ''[m
+         return text.startsWith('@') && equalsIgnoreCase(text.substring(1), handle)[m
+       })[m
+[36m@@ -77,41 +76,47 @@[m [mfunction findNameSectionInHeader (profileHeader) {[m
+   return { targetElement, ensName, handle }[m
+ }[m
+ [m
+[31m-function parseEnsName (nameSpan) {[m
+[32m+[m[32mfunction parseEnsName(nameSpan) {[m
+   return ((((nameSpan || {}).textContent || '').match(/[\w_\-\.]+.eth/) || [])[0] || '').toLowerCase()[m
+ }[m
+ [m
+[31m-function findNameSectionInTweet (tweet) {[m
+[32m+[m[32mfunction findNameSectionInTweet(tweet) {[m
+   const tweetLinks = [...tweet.querySelectorAll('a[role=link]')][m
+ [m
+   const target = {}[m
+   tweetLinks.some((link, i) => {[m
+     const spans = [...link.querySelectorAll('span')][m
+[31m-    return spans.some(span => {[m
+[31m-      const text = span.textContent [m
+[32m+[m[32m    return spans.some((span) => {[m
+[32m+[m[32m      const text = span.textContent[m
+       if (text.startsWith('@')) {[m
+         const handle = text.substring(1)[m
+[31m-        if (handle && /^[a-zA-Z0-9_]{1,15}$/.test(handle) && equalsIgnoreCase(link.href, 'https://twitter.com/' + handle)) {[m
+[32m+[m[32m        if ([m
+[32m+[m[32m          handle &&[m
+[32m+[m[32m          /^[a-zA-Z0-9_]{1,15}$/.test(handle) &&[m
+[32m+[m[32m          equalsIgnoreCase(link.href, 'https://twitter.com/' + handle)[m
+[32m+[m[32m        ) {[m
+           target.handleLink = link[m
+           target.handle = handle[m
+           target.nameLink = tweetLinks[i - 1][m
+           target.name = target.nameLink.textContent[m
+[31m-          const nameSpan = [...target.nameLink.querySelectorAll('span')].find(block => (block.textContent || '').includes('.eth'))[m
+[32m+[m[32m          const nameSpan = [...target.nameLink.querySelectorAll('span')].find((block) =>[m
+[32m+[m[32m            (block.textContent || '').includes('.eth')[m
+[32m+[m[32m          )[m
+           target.ensName = parseEnsName(nameSpan)[m
+           return true[m
+         }[m
+       }[m
+[31m-    }) [m
+[32m+[m[32m    })[m
+   })[m
+ [m
+[31m-  return { [m
+[31m-    targetElement: target.nameLink, [m
+[31m-    ensName: target.ensName, [m
+[31m-    handle: target.handle [m
+[32m+[m[32m  return {[m
+[32m+[m[32m    targetElement: target.nameLink,[m
+[32m+[m[32m    ensName: target.ensName,[m
+[32m+[m[32m    handle: target.handle[m
+   }[m
+ }[m
+ [m
+[31m-function updateHeaderBadge (root = document.querySelector('main')) {[m
+[32m+[m[32mfunction updateHeaderBadge(root = document.querySelector('main')) {[m
+   const nav = root && root.querySelector('[data-testid=primaryColumn] nav')[m
+   if (nav) {[m
+     const profileHeader = nav.previousElementSibling[m
+[36m@@ -138,8 +143,8 @@[m [mfunction updateHeaderBadge (root = document.querySelector('main')) {[m
+   }[m
+ }[m
+ [m
+[31m-async function insertBadge (targetElement, ensName, handle) {[m
+[31m-  const userId = ensName.replace(/\./g,'-')[m
+[32m+[m[32masync function insertBadge(targetElement, ensName, handle) {[m
+[32m+[m[32m  const userId = ensName.replace(/\./g, '-')[m
+   const mount = document.createElement('div')[m
+   mount.setAttribute('handle', handle)[m
+   mount.className = '__frameMount__'[m
+[36m@@ -169,7 +174,7 @@[m [masync function insertBadge (targetElement, ensName, handle) {[m
+     if (!record) return[m
+ [m
+     const twitter = record.text && record.text['com.twitter'] ? record.text['com.twitter'] : ''[m
+[31m-    [m
+[32m+[m
+     const user = {[m
+       name: record.name || '',[m
+       avatar: '',[m
+[36m@@ -205,15 +210,15 @@[m [mconst Container = styled.div`[m
+ `[m
+ [m
+ class Badge extends React.Component {[m
+[31m-  constructor () {[m
+[32m+[m[32m  constructor() {[m
+     super()[m
+     this.state = {[m
+       showEthPanel: false[m
+     }[m
+   }[m
+[31m-  badge (size) {[m
+[32m+[m[32m  badge(size) {[m
+     const theme = store('theme')[m
+[31m-    const { userId  } = this.props[m
+[32m+[m[32m    const { userId } = this.props[m
+     const user = userId ? this.store('users', userId) : ''[m
+     let color, background[m
+     if (user && !user.error && user.verified.name) {[m
+[36m@@ -228,44 +233,53 @@[m [mclass Badge extends React.Component {[m
+     }[m
+ [m
+     return ([m
+[31m-      <svg style={{ height: `${size}px`, width: `${size}px` }}  viewBox='0 0 84 84'>[m
+[31m-        <path fill={background} d='M84,44a16.1,16.1,0,0,0-8.59-14.4,16.63,16.63,0,0,0,1-5.6c0-8.84-6.84-16-15.27-16a14.2,14.2,0,0,0-5.34,1A15,15,0,0,0,28.26,9a14.45,14.45,0,0,0-5.35-1C14.47,8,7.64,15.16,7.64,24a16.63,16.63,0,0,0,1,5.6,16.38,16.38,0,0,0-.82,28.34A17.53,17.53,0,0,0,7.64,60c0,8.84,6.83,16,15.27,16a14.4,14.4,0,0,0,5.34-1,15,15,0,0,0,27.5,0,14.6,14.6,0,0,0,5.34,1c8.44,0,15.27-7.16,15.27-16a15.57,15.57,0,0,0-.13-2.05A16.16,16.16,0,0,0,84,44Z'/>[m
+[31m-        <path fill={color} d='M60.08,39.1,43,16.13a1,1,0,0,0-1.77,0l-17.08,23a1,1,0,0,0,.35,1.4l17.08,8.69a1,1,0,0,0,1.08,0L59.74,40.5A1,1,0,0,0,60.08,39.1Zm-1.4,8.25L42.74,56.47a1.18,1.18,0,0,1-1.25,0L25.55,47.35A.41.41,0,0,0,25,48L41.14,68a1.19,1.19,0,0,0,2,0L59.21,48A.41.41,0,0,0,58.68,47.35Z'/>[m
+[32m+[m[32m      <svg style={{ height: `${size}px`, width: `${size}px` }} viewBox='0 0 84 84'>[m
+[32m+[m[32m        <path[m
+[32m+[m[32m          fill={background}[m
+[32m+[m[32m          d='M84,44a16.1,16.1,0,0,0-8.59-14.4,16.63,16.63,0,0,0,1-5.6c0-8.84-6.84-16-15.27-16a14.2,14.2,0,0,0-5.34,1A15,15,0,0,0,28.26,9a14.45,14.45,0,0,0-5.35-1C14.47,8,7.64,15.16,7.64,24a16.63,16.63,0,0,0,1,5.6,16.38,16.38,0,0,0-.82,28.34A17.53,17.53,0,0,0,7.64,60c0,8.84,6.83,16,15.27,16a14.4,14.4,0,0,0,5.34-1,15,15,0,0,0,27.5,0,14.6,14.6,0,0,0,5.34,1c8.44
